@@ -1,0 +1,49 @@
+{
+  "split_id": "d9241c5e73a3ce53d903b1582e80e41f7caa34d864544c3705a8ddb0bd7094c6",
+  "sequence_length": 30,
+  "stride": 15,
+  "videos": [
+    {
+      "path": "data/raw_keypoints/Receive/Receive_04.npz",
+      "label": "Receive",
+      "start": 0,
+      "end": 23,
+      "fps": 30.0
+    },
+    {
+      "path": "data/raw_keypoints/Receive/Receive_01.npz",
+      "label": "Receive",
+      "start": 23,
+      "end": 66,
+      "fps": 59.94005994005994
+    },
+    {
+      "path": "data/raw_keypoints/Spike/Spike_07.npz",
+      "label": "Spike",
+      "start": 66,
+      "end": 80,
+      "fps": 59.94005994005994
+    },
+    {
+      "path": "data/raw_keypoints/Spike/Spike_08.npz",
+      "label": "Spike",
+      "start": 80,
+      "end": 87,
+      "fps": 30.0
+    },
+    {
+      "path": "data/raw_keypoints/Toss/Toss_08.npz",
+      "label": "Toss",
+      "start": 87,
+      "end": 97,
+      "fps": 29.877
+    },
+    {
+      "path": "data/raw_keypoints/Toss/Toss_01.npz",
+      "label": "Toss",
+      "start": 97,
+      "end": 120,
+      "fps": 30.0
+    }
+  ]
+}

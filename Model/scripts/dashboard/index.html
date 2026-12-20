@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VolleyLab · 배구 동작 분석</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/tests.css">
+  <link rel="stylesheet" href="/runs.css">
+  <script defer src="/tests.js"></script>
+  <script defer src="/runs.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="shell toolbar">
+      <div class="brand">
+        <svg viewBox="0 0 36 36" aria-hidden="true">
+          <circle cx="18" cy="18" r="17" fill="#5154d8"/>
+          <g stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round">
+            <path d="M17 18Q12 9 18 2M17 18Q11 25 3 24M17 18Q25 15 33 22"/>
+            <path d="M4 11Q12 29 30 29M24 3Q21 8 22 17M15 6Q7 11 6 15M15 30Q28 29 33 23"/>
+          </g>
+        </svg>VolleyLab
+      </div>
+      <nav aria-label="분석 메뉴">
+        <button data-page="motion" aria-current="page"><i data-icon="box"></i>동작 분석</button>
+        <button data-page="learning"><i data-icon="chart"></i>학습 결과</button>
+        <button data-page="compare"><i data-icon="compare"></i>실험 비교</button>
+        <button data-page="test"><i data-icon="test"></i>테스트 평가</button>
+      </nav>
+      <div class="actions">
+        <button class="icon-btn" id="reload" title="기록 새로고침" aria-label="기록 새로고침"><i data-icon="refresh"></i></button>
+        <button id="export" class="primary"><i data-icon="camera"></i>PNG 저장</button>
+      </div>
+    </div>
+  </header>
+  <main class="shell" id="report">
+    <section class="page-heading">
+      <div>
+        <h1 id="title">배구 동작 분석</h1>
+        <div id="subtitle"></div>
+      </div>
+      <div class="run-menu" hidden>
+        <label for="run">실험 선택</label>
+        <select id="run"></select>
+      </div>
+      <div class="actions no-export" id="test-tools" hidden>
+        <button class="primary" id="add-test"><i data-icon="plus"></i>테스트 영상 추가</button>
+      </div>
+    </section>
+    <div id="warning" class="alert" role="alert" hidden></div>
+    <section id="motion">
+      <div id="motion-content">
+        <div class="motion-grid">
+          <article class="panel viewer">
+            <div class="stage">
+              <iframe id="pose" title="Viser 3D 스켈레톤" allow="fullscreen"></iframe>
+              <div class="viewer-key legend">
+                <b><span class="dot left"></span>왼쪽</b>
+                <b><span class="dot right"></span>오른쪽</b>
+              </div>
+              <button id="home" class="icon-btn" title="시점 초기화" aria-label="시점 초기화"><i data-icon="focus"></i></button>
+              <span class="mark">VISER 3D</span>
+            </div>
+            <div class="player">
+              <button id="toggle" title="일시 정지" aria-label="일시 정지"><i data-icon="pause"></i></button>
+              <input type="range" id="seek" min="0" max="1" value="0" step="1" aria-label="프레임 이동">
+              <span class="frames" id="counter">—</span>
+              <select id="speed" aria-label="재생 속도">
+                <option value="0.25">0.25×</option><option value="0.5">0.5×</option>
+                <option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option>
+              </select>
+            </div>
+          </article>
+          <article class="panel prediction" id="prediction"></article>
+        </div>
+        <div class="clip-head"><h2>검증 영상 <span id="count"></span></h2><small id="video-score"></small></div>
+        <div class="clips" id="clips"></div>
+      </div>
+      <div id="no-videos" hidden></div>
+    </section>
+    <section id="learning" hidden></section>
+    <section id="compare" hidden></section>
+    <section id="test" hidden>
+      <div class="alert" role="alert" id="test-error" hidden></div>
+      <div id="test-status" role="status"></div>
+      <div id="test-content" hidden>
+        <div id="test-summary"></div>
+        <small id="test-note">실험 8의 조건을 고를 때 기존 테스트 영상 9개의 결과를 참고했습니다.</small>
+        <div class="motion-grid">
+          <article class="panel viewer">
+            <div class="row test-head">
+              <h2 id="test-title"></h2>
+              <div class="switches" id="test-source" aria-label="재생 화면">
+                <button data-source="camera">원본 영상</button><button data-source="pose">3D 자세</button>
+              </div>
+            </div>
+            <div id="test-stage">
+              <img id="test-image" alt="직접 촬영한 테스트 영상">
+              <iframe id="test-pose" title="테스트 영상 3D 자세" hidden></iframe>
+              <div id="test-overlay"></div>
+              <span id="test-buffer" hidden>영상을 불러오는 중…</span>
+              <button class="icon-btn" id="test-reset" hidden aria-label="3D 시점 초기화"><i data-icon="focus"></i></button>
+            </div>
+            <div class="player">
+              <button id="test-play" aria-label="재생"><i data-icon="play"></i></button>
+              <input type="range" id="test-seek" min="0" max="1" step="1" value="0" aria-label="테스트 영상 시점 이동">
+              <span id="test-time" class="frames"></span>
+              <select id="test-speed" aria-label="테스트 영상 재생 속도">
+                <option value="0.25">0.25×</option><option value="0.5">0.5×</option>
+                <option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option>
+              </select>
+            </div>
+          </article>
+          <article class="panel prediction" id="test-prediction">
+            <div class="switches" id="test-mode" aria-label="예측 기준">
+              <button data-mode="video" aria-pressed="true">영상 전체</button>
+              <button data-mode="window">구간별</button>
+              <button data-mode="point">시점별</button>
+            </div>
+            <div id="test-verdict"></div>
+            <div id="test-options"></div>
+          </article>
+        </div>
+        <div class="clip-head"><h2>테스트 영상 <span id="test-count"></span></h2><small>영상 전체 예측 · 신뢰도 · 구간 정답 수</small></div>
+        <div id="test-clips"></div>
+        <article class="panel" id="test-table"></article>
+      </div>
+    </section>
+  </main>
+  <dialog id="test-dialog" aria-labelledby="upload-title">
+    <form id="test-form">
+      <h2 id="upload-title">테스트 영상 추가</h2>
+      <p>같은 동작의 MP4를 여러 개 선택할 수 있어요. 영상은 이 PC의 data/test_videos 폴더에 저장하고 <b id="test-upload-model">실험 8</b> 모델로 평가합니다.</p>
+      <label>실제 동작
+        <select id="test-label" required>
+          <option value="">동작을 선택하세요</option><option value="Spike">스파이크</option>
+          <option value="Toss">토스</option><option value="Receive">리시브</option>
+        </select>
+      </label>
+      <label>MP4 파일 · 한 개당 최대 256 MB<input id="test-files" type="file" accept="video/mp4,.mp4" multiple required></label>
+      <p class="bad" id="upload-msg" role="status"></p>
+      <div class="actions"><button type="button" id="cancel-add">취소</button><button type="submit" class="primary">추가하고 평가</button></div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+  <noscript>이 화면은 자바스크립트가 필요합니다.</noscript>
+</body>
+</html>

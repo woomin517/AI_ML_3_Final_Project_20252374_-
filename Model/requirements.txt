@@ -1,0 +1,10 @@
+mediapipe==0.10.21
+moviepy==1.0.3
+pandas==2.3.3
+pip==26.0.1
+pytubefix==11.2.1
+setuptools==80.9.0
+torchaudio==2.8.0
+torchvision==0.23.0
+viser==1.1.1
+wheel==0.45.1

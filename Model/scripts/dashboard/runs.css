@@ -1,0 +1,28 @@
+.comparison>.row{flex-wrap:wrap}
+.comparison>.row small{margin-left:auto}
+.show-deleted,.delete-record{font-size:13px;border-radius:7px;min-height:30px;gap:5px}
+.show-deleted{padding:5px 11px;background:var(--tint);color:var(--brand)}
+.show-deleted:hover{background:#e3e6ff}
+.comparison .run-manage{text-align:center;padding:5px 14px 5px 4px}
+.delete-record{font-weight:600;padding:4px 7px;color:var(--muted)}
+.delete-record .ico{width:15px;height:15px}
+.delete-record:hover,.delete-record:focus-visible{background:#ffecf0;color:#b13248}
+#run-dialog{padding:24px;width:min(445px,92%);max-height:85vh;color:var(--ink);border:none;border-radius:16px;box-shadow:0 18px 60px #101d4040}
+#run-dialog::backdrop{background:#0c15395e}
+#run-dialog .run-details{font-size:14px;overflow-wrap:anywhere;line-height:1.6}
+#run-dialog>.run-details{background:var(--paper);padding:13px 15px;border-radius:10px;margin:17px 0 12px}
+#run-dialog .run-details small{margin-left:9px}
+#run-dialog .run-details div,#run-dialog p{color:var(--muted);font-size:14px}
+#run-dialog p.bad{color:var(--red);margin-top:12px}
+#run-dialog .actions{justify-content:flex-end;margin-top:22px;gap:18px}
+#run-dialog [data-dismiss]{padding:6px 10px}
+#run-dialog .remove-run{background:#bd3e50}
+#run-dialog .remove-run:hover{background:#a42f40}
+.removed-runs{margin-top:14px;max-height:50vh;overflow:auto}
+.removed-runs .row{padding:12px 6px 12px 0;border-top:1px solid var(--line)}
+.removed-runs button{padding:7px}
+@media(min-width:1000px){
+  #compare .comparison th:not(:first-child),#compare .comparison td:not(:first-child){padding-inline:10px}
+  #compare .comparison tr>:nth-child(2){white-space:normal;min-width:170px;overflow-wrap:anywhere}
+  #compare .comparison tr>:not(:nth-child(2)){width:1%}
+}
